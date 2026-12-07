@@ -13,6 +13,7 @@ export const cases = run("style-prop", rule, {
     `let el = <div STYLE={{ fontSize: 10 }}>Hello, world!</div>`,
     `let el = <div style={{ "flex-grow": 1 }}>Hello, world!</div>`,
     `let el = <div style={{ "--custom-width": 1 }}>Hello, world!</div>`,
+    `let el = <div style={{ "position-anchor": "--my-anchor", "anchor-name": "--my-anchor" }}>Hello, world!</div>`,
     {
       code: `let el = <div style="color: red;" />`,
       options: [{ allowString: true }],
