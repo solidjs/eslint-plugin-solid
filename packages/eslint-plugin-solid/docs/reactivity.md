@@ -696,11 +696,11 @@ function Component() {
 }
 
 const [n] = createSignal(1);
-const total = createMemo(() => {
+const useTotal = () => {
   const value = n();
   const read = () => value;
   return read;
-});
+};
 
 const [count, setCount] = createSignal(0);
 function useStale() {
@@ -1601,6 +1601,21 @@ const scaled = createMemo(() => {
   const total = n();
   const scale = (v) => v * total;
   return items.map(scale);
+});
+
+function Component() {
+  const [clientId] = createSignal("1");
+  useQuery(() => {
+    const id = clientId();
+    return { queryKey: ["k", id], queryFn: () => load(id) };
+  });
+  return <div />;
+}
+
+const [clientId] = createSignal("1");
+const config = createMemo(() => {
+  const id = clientId();
+  return { id, load: () => fetch(id) };
 });
 
 ```

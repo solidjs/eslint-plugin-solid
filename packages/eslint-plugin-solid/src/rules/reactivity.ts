@@ -698,7 +698,17 @@ export default createRule<Options, MessageIds>({
           // returned function will read a stale value forever. Report here —
           // treating the enclosing function as a derived signal (below) is
           // still correct, but no call-site discipline can fix the capture.
-          checkStaleCapture(identifier);
+          // Skip when this function is itself a tracked scope (e.g. createMemo
+          // or a useQuery(() => ...) callback): it re-runs when dependencies
+          // change and produces a fresh closure each time.
+          const isTrackedScope = parentScope().trackedScopes.some(
+            (trackedScope) =>
+              (trackedScope.expect === "function" || trackedScope.expect === "called-function") &&
+              trackedScope.node === currentScopeNode
+          );
+          if (!isTrackedScope) {
+            checkStaleCapture(identifier);
+          }
 
           // If the current function doesn't have an associated variable, that's
           // fine, it's being used inline (i.e. anonymous arrow function). For

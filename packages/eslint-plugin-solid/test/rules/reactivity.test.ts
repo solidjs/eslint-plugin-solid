@@ -794,6 +794,21 @@ export const cases = run("reactivity", rule, {
       const scale = (v) => v * total;
       return items.map(scale);
     });`,
+    // Returning closures from a tracked reactive callback (e.g. useQuery / createMemo) is not a
+    // stale setup capture — the outer callback re-runs when dependencies change
+    `function Component() {
+      const [clientId] = createSignal("1");
+      useQuery(() => {
+        const id = clientId();
+        return { queryKey: ["k", id], queryFn: () => load(id) };
+      });
+      return <div />;
+    }`,
+    `const [clientId] = createSignal("1");
+    const config = createMemo(() => {
+      const id = clientId();
+      return { id, load: () => fetch(id) };
+    });`,
   ],
   invalid: [
     // Untracked signals
@@ -1548,11 +1563,11 @@ export const cases = run("reactivity", rule, {
     {
       code: `
       const [n] = createSignal(1);
-      const total = createMemo(() => {
+      const useTotal = () => {
         const value = n();
         const read = () => value;
         return read;
-      });`,
+      };`,
       errors: [{ messageId: "staleCapture", line: 4 }],
     },
     // Implicit arrow return escapes too
