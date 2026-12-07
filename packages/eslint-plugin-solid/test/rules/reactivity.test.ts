@@ -794,6 +794,20 @@ export const cases = run("reactivity", rule, {
       const scale = (v) => v * total;
       return items.map(scale);
     });`,
+    // Synchronous array methods (including ES2023 toSorted, findLast, findLastIndex, and sort)
+    `const [items] = createSignal([3, 1, 2]);
+    const [direction] = createSignal(1);
+    const sorted = createMemo(() => items().toSorted((a, b) => direction() * (a - b)));`,
+    `const [items] = createSignal([3, 1, 2]);
+    const [direction] = createSignal(1);
+    const sorted = createMemo(() => [...items()].sort((a, b) => direction() * (a - b)));`,
+    `const [items] = createSignal([1, 2, 3]);
+    const [target] = createSignal(2);
+    const last = createMemo(() => items().findLast((item) => item === target()));
+    const lastIndex = createMemo(() => items().findLastIndex((item) => item === target()));`,
+    `const [items] = createSignal([1, 2, 3]);
+    const [factor] = createSignal(2);
+    const sum = createMemo(() => items().reduce((acc, item) => acc + item * factor(), 0));`,
   ],
   invalid: [
     // Untracked signals

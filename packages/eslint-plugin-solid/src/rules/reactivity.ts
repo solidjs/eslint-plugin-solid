@@ -1004,25 +1004,26 @@ export default createRule<Options, MessageIds>({
       if (
         node.arguments.length === 1 &&
         isFunctionNode(node.arguments[0]) &&
-        !node.arguments[0].async
+        !node.arguments[0].async &&
+        node.callee.type === "Identifier" &&
+        matchImport(["batch", "produce", "flush"], node.callee.name)
       ) {
-        if (
-          node.callee.type === "Identifier" &&
-          matchImport(["batch", "produce", "flush"], node.callee.name)
-        ) {
-          // These Solid APIs take callbacks that run in the current scope
-          scopeStack.syncCallbacks.add(node.arguments[0]);
-        } else if (
-          node.callee.type === "MemberExpression" &&
-          !node.callee.computed &&
-          node.callee.object.type !== "ObjectExpression" &&
-          /^(?:forEach|map|flatMap|reduce|reduceRight|find|findIndex|filter|every|some)$/.test(
-            node.callee.property.name
-          )
-        ) {
-          // These common array methods (or likely array methods) take synchronous callbacks
-          scopeStack.syncCallbacks.add(node.arguments[0]);
-        }
+        // These Solid APIs take callbacks that run in the current scope
+        scopeStack.syncCallbacks.add(node.arguments[0]);
+      } else if (
+        node.arguments.length >= 1 &&
+        node.arguments.length <= 2 &&
+        isFunctionNode(node.arguments[0]) &&
+        !node.arguments[0].async &&
+        node.callee.type === "MemberExpression" &&
+        !node.callee.computed &&
+        node.callee.object.type !== "ObjectExpression" &&
+        /^(?:forEach|map|flatMap|reduce|reduceRight|find|findIndex|findLast|findLastIndex|filter|every|some|sort|toSorted)$/.test(
+          node.callee.property.name
+        )
+      ) {
+        // These common array methods (or likely array methods) take synchronous callbacks
+        scopeStack.syncCallbacks.add(node.arguments[0]);
       }
       if (
         // Array.from(iterable, mapFn) calls mapFn synchronously (#250)
