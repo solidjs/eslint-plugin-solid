@@ -103,7 +103,7 @@ function CountProvider(props) {
 Even though `count()` is used in JSX, this warning indicates a real problem and should not be
 ignored. Unlike most props, the `value` prop in a Provider is _not_ a tracked scope, meaning it
 will not react to changes in `count()`. The solution is to [pass the signal
-as-is](https://www.solidjs.com/docs/latest#createcontext), and call it when using `useContext()`.
+as-is](https://docs.solidjs.com/), and call it when using `useContext()`.
 
 ```jsx
 return <CountContext.Provider value={count}>{props.children}</CountContext.Provider>; // fixed!
