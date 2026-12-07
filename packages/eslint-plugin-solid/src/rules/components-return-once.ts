@@ -70,7 +70,12 @@ export default createRule({
     };
 
     const onFunctionExit = (node: FunctionNode) => {
+      const { lastReturn, earlyReturns } = currentFunction();
+      const hasReturnedValue = Boolean(
+        lastReturn?.argument || earlyReturns.some((r) => r.argument != null)
+      );
       if (
+        !hasReturnedValue ||
         // "render props" aren't components
         getFunctionName(node)?.match(/^[a-z]/) ||
         node.parent?.type === "JSXExpressionContainer" ||

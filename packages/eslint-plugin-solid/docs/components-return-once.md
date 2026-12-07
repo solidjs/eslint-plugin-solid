@@ -120,6 +120,15 @@ HOC(() => {
   return <div />;
 });
 
+const components = {
+  MyComponent: () => {
+    if (condition) {
+      return <div />;
+    }
+    return <span />;
+  },
+};
+
 ```
 
 ### Valid Examples
@@ -196,6 +205,36 @@ function Component() {
   return <></>;
   class Hoisted {}
 }
+
+const mutation = useMutation(() => ({
+  mutationFn: async (id) => {
+    const res = await save(id);
+    if (res.error) {
+      toast.error(<pre>{res.error}</pre>);
+      return;
+    }
+    await done();
+  },
+}));
+
+const config = {
+  onSubmit: async () => {
+    if (hasError) {
+      toast.error(<pre>Error</pre>);
+      return false;
+    }
+    return true;
+  },
+};
+
+export default async (id) => {
+  const res = await run(id);
+  if (res.error) {
+    toast.error(<pre>{res.error}</pre>);
+    return;
+  }
+  await done();
+};
 
 ```
 <!-- end-doc-gen -->

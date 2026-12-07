@@ -63,6 +63,35 @@ export const cases = run("components-return-once", rule, {
       return <></>;
       class Hoisted {}
     }`,
+    // Lowercase object property methods/callbacks (e.g. mutationFn) that pass JSX to a helper
+    `const mutation = useMutation(() => ({
+      mutationFn: async (id) => {
+        const res = await save(id);
+        if (res.error) {
+          toast.error(<pre>{res.error}</pre>);
+          return;
+        }
+        await done();
+      },
+    }));`,
+    `const config = {
+      onSubmit: async () => {
+        if (hasError) {
+          toast.error(<pre>Error</pre>);
+          return false;
+        }
+        return true;
+      },
+    };`,
+    // Void functions that never return a value are not components even when anonymous
+    `export default async (id) => {
+      const res = await run(id);
+      if (res.error) {
+        toast.error(<pre>{res.error}</pre>);
+        return;
+      }
+      await done();
+    };`,
   ],
   invalid: [
     // Early returns
@@ -174,6 +203,18 @@ export const cases = run("components-return-once", rule, {
         }
         return <div />;
       });`,
+      errors: [{ messageId: "noEarlyReturn" }],
+    },
+    // PascalCase object property component
+    {
+      code: `const components = {
+        MyComponent: () => {
+          if (condition) {
+            return <div />;
+          }
+          return <span />;
+        },
+      };`,
       errors: [{ messageId: "noEarlyReturn" }],
     },
   ],

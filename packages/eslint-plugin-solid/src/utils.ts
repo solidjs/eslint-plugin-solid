@@ -165,6 +165,16 @@ export const getFunctionName = (node: FunctionNode): string | null => {
   if (node.parent?.type === "VariableDeclarator" && node.parent.id.type === "Identifier") {
     return node.parent.id.name;
   }
+  if (
+    (node.parent?.type === "Property" ||
+      node.parent?.type === "MethodDefinition" ||
+      node.parent?.type === "PropertyDefinition") &&
+    node.parent.value === node &&
+    !node.parent.computed &&
+    node.parent.key.type === "Identifier"
+  ) {
+    return node.parent.key.name;
+  }
   return null;
 };
 
