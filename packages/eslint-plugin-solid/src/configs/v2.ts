@@ -29,6 +29,8 @@ const v2 = {
     "solid/removed-api": 2,
     // 2.0 requires the split createEffect(compute, effect) form
     "solid/no-single-arg-create-effect": 2,
+    // EffectOptions has no equals; the option is silently ignored
+    "solid/no-equals-in-effect-options": 2,
     // the store read proxy is read-only; mutations go through the setter's draft
     "solid/no-store-mutation-outside-setter": 2,
     // writes inside memos/compute halves create cycles and throw in 2.0 dev
