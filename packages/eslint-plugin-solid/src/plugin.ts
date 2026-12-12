@@ -18,6 +18,7 @@ import noAccessorAsProp from "./rules/no-accessor-as-prop";
 import noBooleanEnumeratedAttribute from "./rules/no-boolean-enumerated-attribute";
 import noBrowserGlobalsInServerFunction from "./rules/no-browser-globals-in-server-function";
 import noDestructure from "./rules/no-destructure";
+import noEqualsInEffectOptions from "./rules/no-equals-in-effect-options";
 import noInnerHTML from "./rules/no-innerhtml";
 import noInvalidServerCapture from "./rules/no-invalid-server-capture";
 import noModuleScopeReactivePrimitive from "./rules/no-module-scope-reactive-primitive";
@@ -63,6 +64,7 @@ export const allRules = {
   "no-boolean-enumerated-attribute": noBooleanEnumeratedAttribute,
   "no-browser-globals-in-server-function": noBrowserGlobalsInServerFunction,
   "no-destructure": noDestructure,
+  "no-equals-in-effect-options": noEqualsInEffectOptions,
   "no-innerhtml": noInnerHTML,
   "no-invalid-server-capture": noInvalidServerCapture,
   "no-module-scope-reactive-primitive": noModuleScopeReactivePrimitive,
