@@ -269,6 +269,22 @@ let Component = Memoize(({ a }) => <div a={a} />);
 // after eslint --fix:
 let Component = Memoize((props) => <div a={props.a} />);
 
+let Component = ({ user, children }) => (
+  <Context.Provider value={{ user }}>{children}</Context.Provider>
+);
+// after eslint --fix:
+let Component = (props) => (
+  <Context.Provider value={{ user: props.user }}>
+    {props.children}
+  </Context.Provider>
+);
+
+let Component = ({ a: b, "c-d": e }) => <div style={{ b, e, f: b }} />;
+// after eslint --fix:
+let Component = (props) => (
+  <div style={{ b: props.a, e: props["c-d"], f: props.a }} />
+);
+
 export const Btn = ({ size = "md", ...rest }) => (
   <button class={size} {...rest} />
 );

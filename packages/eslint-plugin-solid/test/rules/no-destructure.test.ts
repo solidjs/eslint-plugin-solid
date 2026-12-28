@@ -337,6 +337,17 @@ let Component = (_props) => {
       errors: [{ messageId: "noDestructure" }],
       output: `let Component = Memoize((props) => <div a={props.a} />);`,
     },
+    // a shorthand property keeps its key
+    {
+      code: `let Component = ({ user, children }) => <Context.Provider value={{ user }}>{children}</Context.Provider>;`,
+      errors: [{ messageId: "noDestructure" }],
+      output: `let Component = (props) => <Context.Provider value={{ user: props.user }}>{props.children}</Context.Provider>;`,
+    },
+    {
+      code: `let Component = ({ a: b, "c-d": e }) => <div style={{ b, e, f: b }} />;`,
+      errors: [{ messageId: "noDestructure" }],
+      output: `let Component = (props) => <div style={{ b: props.a, e: props["c-d"], f: props.a }} />;`,
+    },
     // Solid 2.0: `merge`/`omit`, imported from "solid-js" (#239)
     {
       code: `export const Btn = ({ size = "md", ...rest }) => <button class={size} {...rest} />;`,
