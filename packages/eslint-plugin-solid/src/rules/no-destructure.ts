@@ -349,7 +349,10 @@ export default createRule({
                   info.real.type === "Identifier" && !info.computed
                     ? `.${info.real.name}`
                     : `[${sourceCode.getText(info.real)}]`;
-                yield fixer.replaceText(reference.identifier, `${propsName}${access}`);
+                const parent = reference.identifier.parent;
+                // `{ a }` becomes `{ a: props.a }`
+                const key = parent?.type === "Property" && parent.shorthand ? `${info.var}: ` : "";
+                yield fixer.replaceText(reference.identifier, `${key}${propsName}${access}`);
               }
             }
           }
